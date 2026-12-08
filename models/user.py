@@ -13,6 +13,9 @@ class User(db.Model):
         nullable=False,
     )
 
+    role = db.Column(db.String(20), nullable=False,
+server_default="customer", default="customer")
+    
     # One-to-many: a user can have many orders
     orders = db.relationship("Order", back_populates="user", lazy=True)
 
@@ -21,5 +24,7 @@ class User(db.Model):
             "id": self.id,
             "username": self.username,
             "email": self.email,
+            "role": self.role,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
+    
