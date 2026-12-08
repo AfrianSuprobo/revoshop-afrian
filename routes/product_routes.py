@@ -32,12 +32,12 @@ HARDCODED_PRODUCTS = [
 
 @product_bp.route("/products", methods=["GET"])
 def get_products():
-    # Return the list of hardcoded products as JSON response
+    """Return the list of hardcoded products as JSON response"""
     return jsonify(HARDCODED_PRODUCTS), 200
 
 @product_bp.route("/products/<int:product_id>", methods=["GET"])
 def get_product(product_id):
-    # Filter hardcoded products by ID and return matching product or 404
+    """Filter hardcoded products by ID and return matching product or 404"""
     product = next((p for p in HARDCODED_PRODUCTS if p["id"] == product_id), None)
    
     if product is None:
