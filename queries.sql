@@ -7,13 +7,13 @@ including filtering, sorting, and joining tables.*/
 -- Combines WHERE + ORDER BY +LIMIT.
 
 SELECT
-    p.product_id,
+    p.id AS product_id,
     p.product_name,
     p.price,
     p.stock_quantity
 FROM products p
 INNER JOIN categories c
-    ON p.category_id = c.category_id
+    ON p.category_id = c.id
 WHERE c.category_name = 'Electronics'
 -- Filter products by category name: Electronics
 ORDER BY p.price DESC
@@ -38,7 +38,7 @@ LIMIT 10;
 
 
 -- 4. JOIN products + categories
--- Relation : products.category_id -> categories.category_id
+-- Relation : products.category_id -> categories.id
 -- Purpose: Display product names along with their category names.
 
 SELECT
@@ -48,43 +48,43 @@ SELECT
     p.stock_quantity
 FROM products p
 JOIN categories c
-    ON p.category_id = c.category_id
+    ON p.category_id = c.id
 ORDER BY p.product_name;
 
 
 -- 5. JOIN users + orders
--- Relation: orders.user_id -> users.user_id
+-- Relation: orders.user_id -> users.id
 -- Purpose: Display customers who have placed orders.
 
 SELECT
-    u.full_name,
+    u.username,
     u.email,
-    o.order_id,
+    o.id AS order_id,
     o.order_date,
     o.status,
     o.total_amount
 FROM users u
 JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
 ORDER BY o.total_amount DESC;
 
 
 -- 6. JOIN orders + order_items + products
--- Relation: order_items.order_id -> orders.order_id
---           order_items.product_id -> products.product_id
+-- Relation: order_items.order_id -> orders.id
+--           order_items.product_id -> products.id
 -- Purpose: Display details of products purchased in each order.
 
 SELECT
-    o.order_id,
+    o.id AS order_id,
     p.product_name,
     oi.quantity,
     oi.unit_price
 FROM orders o
 INNER JOIN order_items oi
-    ON o.order_id = oi.order_id
+    ON o.id = oi.order_id
 INNER JOIN products p
-    ON oi.product_id = p.product_id
-ORDER BY o.order_id;
+    ON oi.product_id = p.id
+ORDER BY o.id;
 
 
 -- 7. JOIN ALL TABLES (users, orders, order_items, products, categories)
@@ -92,9 +92,9 @@ ORDER BY o.order_id;
 -- Purpose: Display complete transaction details.
 
 SELECT
-    u.full_name,
+    u.username,
     u.email,
-    o.order_id,
+    o.id AS order_id,
     o.status,
     c.category_name,
     p.product_name,
@@ -104,14 +104,14 @@ SELECT
     o.total_amount
 FROM users u
 INNER JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
 INNER JOIN order_items oi
-    ON o.order_id = oi.order_id
+    ON o.id = oi.order_id
 INNER JOIN products p
-    ON oi.product_id = p.product_id
+    ON oi.product_id = p.id
 INNER JOIN categories c
-    ON p.category_id = c.category_id
-ORDER BY o.order_id;
+    ON p.category_id = c.id
+ORDER BY o.id;
 
 
 -- 8.JOIN ALL TABLES & WHERE + ORDER BY + LIMIT
@@ -119,7 +119,7 @@ ORDER BY o.order_id;
 -- Purpose: Display the top 5 most expensive products purchased by customers.
 
 SELECT
-    u.full_name,
+    u.username,
     p.product_name,
     c.category_name,
     p.price,
@@ -127,13 +127,13 @@ SELECT
     o.total_amount
 FROM users u
 INNER JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
 INNER JOIN order_items oi
-    ON o.order_id = oi.order_id
+    ON o.id = oi.order_id
 INNER JOIN products p
-    ON oi.product_id = p.product_id
+    ON oi.product_id = p.id
 INNER JOIN categories c
-    ON p.category_id = c.category_id
+    ON p.category_id = c.id
 WHERE p.price > 100
 ORDER BY p.price DESC
 LIMIT 5;
@@ -143,13 +143,13 @@ LIMIT 5;
 -- GROUP BY example.
 
 SELECT
-    u.full_name,
+    u.username,
     SUM(o.total_amount) AS total_spending
 FROM users u
 INNER JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
 WHERE o.status <> 'cancelled'
-GROUP BY u.user_id, u.full_name
+GROUP BY u.id, u.username
 ORDER BY total_spending DESC;
 
 
@@ -159,17 +159,17 @@ ORDER BY total_spending DESC;
 -- COALESCE: Replace NULL with 0 for users without active spending.
 
 SELECT
-    u.user_id,
-    u.full_name,
+    u.id AS user_id,
+    u.username,
     u.email,
     COALESCE(SUM(o.total_amount), 0) AS total_spending
 FROM users u
 LEFT JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
     AND o.status <> 'cancelled'
 GROUP BY
-    u.user_id,
-    u.full_name,
+    u.id,
+    u.username,
     u.email
 ORDER BY total_spending DESC;
 
@@ -182,7 +182,7 @@ ORDER BY total_spending DESC;
 -- Then use 50.00 in the main query. by inputing it in the WHERE clause, like this: WHERE p.price > 50.00
 
 SELECT
-    p.product_id,
+    p.id AS product_id,
     p.product_name,
     p.price
 FROM products p
@@ -199,12 +199,12 @@ ORDER BY price DESC;
 -- Then use 100.00 in the main query. by inputing it in the WHERE clause, like this: WHERE o.total_amount > 100.00
 
 SELECT
-    u.full_name,
-    o.order_id,
+    u.username,
+    o.id AS order_id,
     o.total_amount
 FROM users u
 INNER JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
 WHERE o.total_amount >
 (
     SELECT AVG(total_amount)
@@ -234,15 +234,15 @@ WHERE p.price =
 -- Purpose: Display the customer(s) with the highest total non-cancelled spending.
 
 SELECT
-    u.full_name,
+    u.username,
     SUM(o.total_amount) AS total_spending
 FROM users u
 INNER JOIN orders o
-    ON u.user_id = o.user_id
+    ON u.id = o.user_id
 WHERE o.status <> 'cancelled'
 GROUP BY
-    u.user_id,
-    u.full_name
+    u.id,
+    u.username
 HAVING SUM(o.total_amount) =
 (
     SELECT MAX(customer_total)
@@ -261,14 +261,14 @@ HAVING SUM(o.total_amount) =
 -- Purpose: Display the 3 most recent non-cancelled orders placed from November 2026 onward.
 
 SELECT
-    o.order_id,
-    u.full_name,
+    o.id AS order_id,
+    u.username,
     o.order_date,
     o.status,
     o.total_amount
 FROM orders o
 INNER JOIN users u
-    ON o.user_id = u.user_id
+    ON o.user_id = u.id
 WHERE o.order_date >= '2026-11-01 00:00:00+07'
   AND o.status <> 'cancelled'
 ORDER BY o.order_date DESC

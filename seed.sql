@@ -3,13 +3,13 @@
 /* This data is used for testing and development purposes.*/
 
 INSERT INTO users
-(full_name, email, password_hash)
+(username, email, password_hash)
 VALUES
-('Abdur Arsyad', 'abdur_a@example.com', 'hashed_pw_001'),
-('Bintang Emon', 'bintang_e@example.com', 'hashed_pw_002'),
-('Cing Abdel', 'cing_a@example.com', 'hashed_pw_003'),
-('Dodit Mulyanto', 'dodit_m@example.com', 'hashed_pw_004'),
-('Ebel Cobra', 'ebel_c@example.com', 'hashed_pw_005');
+('abdur_arsyad', 'abdur_a@example.com', 'hashed_pw_001'),
+('bintang_emon', 'bintang_e@example.com', 'hashed_pw_002'),
+('cing_abdel', 'cing_a@example.com', 'hashed_pw_003'),
+('dodit_mulyanto', 'dodit_m@example.com', 'hashed_pw_004'),
+('ebel_cobra', 'ebel_c@example.com', 'hashed_pw_005');
 
 
 
