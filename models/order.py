@@ -1,4 +1,5 @@
 from extensions import db
+from models.associations import order_items
 
 class Order(db.Model):
     __tablename__ = "orders"
@@ -25,3 +26,8 @@ class Order(db.Model):
     )
 
     user = db.relationship("User", back_populates="orders")
+    products = db.relationship(
+        "Product",
+        secondary=order_items,
+        back_populates="orders",
+    )

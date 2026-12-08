@@ -5,7 +5,7 @@
 INSERT INTO users
 (username, email, password_hash)
 VALUES
-('abdur_arsyad', 'abdur_a@example.com', 'hashed_pw_001'),
+('abdur_arsyad', 'abdur_a@example.com', 'mysecretpassword'),
 ('bintang_emon', 'bintang_e@example.com', 'hashed_pw_002'),
 ('cing_abdel', 'cing_a@example.com', 'hashed_pw_003'),
 ('dodit_mulyanto', 'dodit_m@example.com', 'hashed_pw_004'),

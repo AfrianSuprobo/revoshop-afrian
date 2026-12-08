@@ -1,4 +1,5 @@
 from extensions import db
+from models.associations import order_items
 
 class Product(db.Model):
     __tablename__ = "products"
@@ -13,7 +14,6 @@ class Product(db.Model):
     product_name = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=True)
     price = db.Column(db.Numeric(10, 2), nullable=False)
-    price = db.Column(db.Numeric(10, 2), nullable=False)
     stock_quantity = db.Column(db.Integer, nullable=False)
     created_at = db.Column(
         db.DateTime(timezone=True),
@@ -22,4 +22,9 @@ class Product(db.Model):
     )
     
     # Many-to-one: a product belongs to a category
-    category = db.relationship("Category", back_populates="products", lazy=True)
+    category = db.relationship("Category", back_populates="products")
+    orders = db.relationship(
+        "Order",
+        secondary=order_items,
+        back_populates="products",
+    )
