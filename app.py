@@ -2,9 +2,8 @@ from flask import Flask, jsonify
 from sqlalchemy import text
 from config import Config
 from extensions import db, migrate
-import models # noqa: F401 - ensure FFlask-Migrate detects all models
-from routes.product_routes import product_bp
-from routes.user_routes import user_bp
+import models # noqa: F401 - ensure Flask-Migrate detects all models
+from routes import product_bp, user_bp
 
 def create_app():
     app = Flask(__name__)
