@@ -1,7 +1,7 @@
 """Rename category name column to category_name
 
 Revision ID: 7ecdc2cac62a
-Revises: 634168139df6
+Revises: 114fc6c6d5cf
 Create Date: 2026-12-12 16:38:35.739386
 
 """

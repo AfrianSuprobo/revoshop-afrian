@@ -1,7 +1,7 @@
 """Add order_items association table for orders and products
 
 Revision ID: 634168139df6
-Revises: 114fc6c6d5cf
+Revises: 7ecdc2cac62a
 Create Date: 2026-12-12 16:11:40.940562
 
 """
