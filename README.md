@@ -69,6 +69,7 @@ The entity relationship diagram can be found in `docs/erd.png`:
 
   ![revoshop_db on pgAdmin 4](docs/ss_revoshop_db_pgadmin4.png)
 
+#
  
 # Checkpoint - 2 : Backend API & Database Integration
 
