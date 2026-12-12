@@ -1,5 +1,6 @@
-from extensions import db
+from extensions import db # Import the database extension for defining models and relationships
 
+# Association table for many-to-many relationship between orders and products
 order_items = db.Table(
     "order_items",
     db.Column(
@@ -16,7 +17,7 @@ order_items = db.Table(
     ),
 )
 
-
+# User model representing the users of the application
 class User(db.Model):
     __tablename__ = "users"
 
@@ -49,6 +50,7 @@ class User(db.Model):
         }
 
 
+# Category model representing product categories
 class Category(db.Model):
     __tablename__ = "categories"
 
@@ -64,6 +66,7 @@ class Category(db.Model):
     products = db.relationship("Product", back_populates="category", lazy=True)
 
 
+# Order model representing customer orders
 class Order(db.Model):
     __tablename__ = "orders"
 
@@ -96,6 +99,7 @@ class Order(db.Model):
     )
 
 
+# Product model representing products available for purchase
 class Product(db.Model):
     __tablename__ = "products"
 
@@ -117,8 +121,11 @@ class Product(db.Model):
 
     # Many-to-one: a product belongs to a category
     category = db.relationship("Category", back_populates="products")
+
+    # Many-to-many: a product can be part of many orders
     orders = db.relationship(
         "Order",
         secondary=order_items,
         back_populates="products",
     )
+    

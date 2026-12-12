@@ -1,7 +1,9 @@
-from app import app
-from extensions import db
-from models import order_items, User, Category, Product, Order
+from app import app # Import the Flask application instance
+from extensions import db # Import the database extension for interacting with PostgreSQL
+from models import order_items, User, Category, Product, Order # Import the models for seeding the many-to-many relationship
 
+
+# Seed the many-to-many relationship between orders and products
 with app.app_context():
     # Ensure at least one user, category, product, and order exist before seeding the many-to-many relationship
     user = User.query.first()
@@ -19,8 +21,9 @@ with app.app_context():
         books = Category(category_name="Books")
         db.session.add(books)
 
-    db.session.flush()
-    
+    db.session.flush() # Flush the session to get IDs for the newly created categories
+
+
     # Create products
     iphone = Product.query.filter_by(product_name="iPhone 18 Pro Max Burgundy 2TB").first()
     if not iphone:
@@ -32,7 +35,8 @@ with app.app_context():
             stock_quantity=20,
         )
         db.session.add(iphone)
-
+    
+    # Create a comedy book product if it doesn't exist
     comedy_book = Product.query.filter_by(product_name="Stand Up Comedy Indonesia").first()
     if not comedy_book:
         comedy_book = Product(
@@ -44,7 +48,7 @@ with app.app_context():
         )
         db.session.add(comedy_book)
     
-    db.session.flush()
+    db.session.flush() # Flush the session to get IDs for the newly created products
 
     # Create 1 order and link MULTIPLE products via the many-to-many relationship
     order = Order(

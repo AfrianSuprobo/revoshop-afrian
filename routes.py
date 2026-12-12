@@ -1,8 +1,9 @@
-from flask import Blueprint, jsonify, request
-from werkzeug.security import generate_password_hash
-from extensions import db
-from models import User
+from flask import Blueprint, jsonify, request # Import Flask Blueprint, jsonify for JSON responses, and request for handling incoming requests
+from werkzeug.security import generate_password_hash # Import for securely hashing user passwords
+from extensions import db # Import the database extension for interacting with PostgreSQL
+from models import User # Import the User model for interacting with user data in the database
 
+# Define Flask Blueprints for products and users
 product_bp = Blueprint("products", __name__)
 user_bp = Blueprint("user", __name__, url_prefix="/users")
 
@@ -34,13 +35,13 @@ HARDCODED_PRODUCTS = [
     },
 ]
 
-
+# Product routes for retrieving product information
 @product_bp.route("/products", methods=["GET"])
 def get_products():
     """Return the list of hardcoded products as JSON response"""
     return jsonify(HARDCODED_PRODUCTS), 200
 
-
+# Product route for retrieving a single product by ID
 @product_bp.route("/products/<int:product_id>", methods=["GET"])
 def get_product(product_id):
     """Filter hardcoded products by ID and return matching product or 404"""
@@ -50,7 +51,7 @@ def get_product(product_id):
         return jsonify({"error": f"Product with ID {product_id} not found"}), 404
     return jsonify(product), 200
 
-
+# User routes for handling user registration and retrieval
 @user_bp.route("/register", methods=["POST"])
 def register_user():
     """Create a new user in PostgreSQL from JSON input"""
@@ -76,7 +77,7 @@ def register_user():
 
     return jsonify(new_user.to_dict()), 201
 
-
+# User route for retrieving a single user by ID
 @user_bp.route("/<int:user_id>", methods=["GET"])
 def get_user(user_id):
     """Retrieve a single user by ID, or return 404 if not found"""

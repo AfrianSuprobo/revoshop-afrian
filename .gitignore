@@ -14,6 +14,7 @@
 .vscode/ 
 
 # Python Virtual Environment
+# (Folders for Python virtual environments, which contain project-specific dependencies and should not be committed to version control)
 .venv/
 venv/
 

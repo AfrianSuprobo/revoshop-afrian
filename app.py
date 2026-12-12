@@ -1,9 +1,9 @@
-from flask import Flask, jsonify
-from sqlalchemy import text
-from config import Config
-from extensions import db, migrate
+from flask import Flask, jsonify # Import Flask and jsonify for creating the app and handling JSON responses
+from sqlalchemy import text # Import text for executing raw SQL queries
+from config import Config # Import the configuration settings for the Flask app
+from extensions import db, migrate # Import the database and migration extensions
 import models # noqa: F401 - ensure Flask-Migrate detects all models
-from routes import product_bp, user_bp
+from routes import product_bp, user_bp # Import the route Blueprints for products and users
 
 def create_app():
     app = Flask(__name__)
